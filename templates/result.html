@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Resume Analysis</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>📊 Resume Analysis</h1>
+        <p>Your resume has been analyzed successfully.</p>
+
+        <!-- Resume Score -->
+        <div class="score-card">
+            <h2>📈 Resume Score</h2>
+            <div class="score">{{ score }}/100</div>
+        </div>
+
+        <!-- Job Match -->
+        <div class="match-card">
+            <h2>💼 Job Match</h2>
+
+            <div class="match-score">
+                {{ job_match }}%
+            </div>
+
+            <p>Matching Skills</p>
+
+            <div class="skills">
+                {% for skill in matching_skills %}
+                    <span class="skill">{{ skill }}</span>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Detected Skills -->
+        <div class="skills-card">
+            <h2>🧩 Detected Skills</h2>
+
+            <div class="skills">
+                {% for skill in skills %}
+                    <span class="skill">{{ skill }}</span>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Missing Skills -->
+        <div class="missing-card">
+            <h2>🔍 Missing Skills</h2>
+
+            <div class="skills">
+                {% for skill in missing_skills %}
+                    <span class="missing-skill">{{ skill }}</span>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Improvement Recommendations -->
+        <div class="recommendation-card">
+            <h2>💡 Improvement Recommendations</h2>
+
+            <ul>
+                {% for recommendation in recommendations %}
+                    <li>{{ recommendation }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <!-- Extracted Resume -->
+        <div class="resume-text">
+            <h2>📄 Extracted Resume</h2>
+
+            <pre>{{ resume_text }}</pre>
+        </div>
+
+        <br>
+
+        <a href="/">
+            <button>Analyze Another Resume</button>
+        </a>
+
+    </div>
+
+</body>
+</html>
